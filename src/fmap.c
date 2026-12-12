@@ -361,7 +361,10 @@ static bool Mapping_FromFile(struct Mapping *mapping, int fd, size_t offset,
 
 static bool Mapping_Unmap(struct Mapping *mapping) {
   assert(mapping != NULL);
-  assert(mapping->data != NULL);
+  if (mapping->data == NULL) {
+    return true;
+  }
+
 
   bool success = true;
   void *mem = mapping->data - mapping->alignment;
