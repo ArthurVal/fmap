@@ -221,7 +221,7 @@ static const char *stat_ModeToString(struct stat const *stat) {
 }
 
 static bool File_GetSize(int fd, long *d_size) {
-  assert(fd > 0);
+  assert(fd >= 0);
   assert(d_size != NULL);
 
   struct stat stats;
@@ -243,7 +243,7 @@ static bool File_GetSize(int fd, long *d_size) {
 static bool File_UpdateRange(int fd, ssize_t offset, ssize_t size,
                              ssize_t *restrict d_offset,
                              ssize_t *restrict d_size) {
-  assert(fd > 0);
+  assert(fd >= 0);
 
   assert(d_size != NULL);
   assert(d_offset != NULL);
@@ -331,7 +331,7 @@ struct Mapping {
 static bool Mapping_FromFile(struct Mapping *mapping, int fd, size_t offset,
                              size_t size) {
   assert(mapping != NULL);
-  assert(fd > 0);
+  assert(fd >= 0);
 
   bool success = true;
 
