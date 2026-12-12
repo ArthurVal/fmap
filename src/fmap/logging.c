@@ -35,18 +35,19 @@ void vLog(LogLevel lvl, const char *fmt, va_list args) {
 
     struct timespec now;
     if (clock_gettime(CLOCK_REALTIME, &now) == 0) {
-      static char stamp[] = "YYYY-MM-DD HH:MM:SS,XXX";
+      char stamp[] = "YYYY-MM-DD HH:MM:SS,XXX";
       /* - %F:     "YYYY-MM-DD" */
       /* - %T:     "HH:MM:SS" */
       /* - ,%.3li: ",XXX" */
 
-      size_t cnt =
-          strftime(stamp, sizeof(stamp), "%F %T", localtime(&now.tv_sec));
+      struct tm now_tm;
+      if (localtime_r(&now.tv_sec, &now_tm) != NULL) {
+        size_t cnt = strftime(stamp, sizeof(stamp), "%F %T", &now_tm);
+        snprintf(stamp + cnt, sizeof(stamp) - cnt, ",%.3li",
+                 (now.tv_nsec / (1000000L)));
+      }
 
-      snprintf(stamp + cnt, sizeof(stamp) - cnt, ",%.3li",
-               (now.tv_nsec / (unsigned)(1e6)));
-
-      fprintf(f, "[%.*s]", (int)sizeof(stamp), stamp);
+      fprintf(f, "[%s]", stamp);
     }
 
     fprintf(f, "[fmap][%-5s]: ", LogLevel_ToString(lvl));
