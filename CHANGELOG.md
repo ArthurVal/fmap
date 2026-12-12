@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Check for Parse args errors
 - Doesn't assert on NULL mapping->data
 - Use safer `localtime_r` (instead of `localtime`)
 - Asserts on FD (0)

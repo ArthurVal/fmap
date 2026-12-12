@@ -68,10 +68,11 @@ static bool Parse_i64(const char *restrict str, int64_t *d_value,
                       char **restrict d_remaining) {
   assert(str != NULL);
   assert(d_value != NULL);
+  assert(d_remaining != NULL);
 
   errno = 0;
   bool success = true;
-  int64_t value = strtol(str, d_remaining, 0);
+  int64_t value = strtoll(str, d_remaining, 0);
   if (errno == ERANGE) {
     success = false;
   } else {
